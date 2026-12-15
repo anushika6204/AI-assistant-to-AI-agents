@@ -1,0 +1,6 @@
+Project Atlas kickoff notes
+Budget approved: 1200 dollars
+Team size: 6 engineers
+Sprint length: 14 days
+Risk buffer: 15 percent
+Launch target: third quarter

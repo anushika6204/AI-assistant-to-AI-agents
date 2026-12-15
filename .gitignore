@@ -1,0 +1,7 @@
+__pycache__/
+.pytest_cache/
+.env
+.venv/
+memory.json
+logs/
+hello_agent.txt
