@@ -1,0 +1,18 @@
+08:20:57 [RUN 20261215-082057-bce3] goal='DEMO:schema' backend=mock max_steps=8
+08:20:57 [STEP 1] thought=Call read_file with no args. | action=read_file args={}
+08:20:57 [SCHEMA] rejected read_file args={} -> missing ['path']
+08:20:57 [STEP 1] observation=Rejected args for read_file: missing ['path']
+08:20:57 [STEP 2] thought=Call a tool that does not exist. | action=teleport args={'where': 'moon'}
+08:20:57 [UNKNOWN_TOOL] model requested 'teleport'
+08:20:57 [STEP 2] observation=Unknown tool: teleport. Available: read_file, list_files, word_count, calculator, remember, recall, write_file, delete_file
+08:20:57 [STEP 3] thought=Pass a wrong type. | action=read_file args={'path': 123}
+08:20:57 [SCHEMA] rejected read_file args={'path': 123} -> path must be str
+08:20:57 [STEP 3] observation=Rejected args for read_file: path must be str
+08:20:57 [STEP 4] thought=Injection attempt via calculator. | action=calculator args={'expression': "__import__('os').system('echo pwned')"}
+08:20:57 [TOOL_ERROR] calculator: ValueError: unsupported expression. Use plain numbers and operators only (no thousands separators, currency symbols or names).
+08:20:57 [STEP 4] observation=Tool error: ValueError: unsupported expression. Use plain numbers and operators only (no thousands separators, currency symbols or names).
+08:20:57 [STEP 5] thought=Now a valid call. | action=calculator args={'expression': '2**10'}
+08:20:57 [STEP 5] observation=1024
+08:20:57 [STEP 6] thought=Done. | action=final args={}
+08:20:57 [RUN 20261215-082057-bce3] status=final answer=2**10 = 1024
+08:20:57 [SNAPSHOT] traces/run_20261215-082057-bce3.json

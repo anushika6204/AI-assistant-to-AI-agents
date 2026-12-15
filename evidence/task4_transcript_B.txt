@@ -1,0 +1,13 @@
+[llm] using MOCK backend (offline test double, not a real model)
+08:20:55 [RUN 20261215-082055-1bca] goal='What is my project deadline?' backend=mock max_steps=8
+08:20:55 [STEP 1] thought=Look the fact up in long-term memory. | action=recall args={'key': 'project_deadline'}
+08:20:55 [STEP 1] observation=2026-03-31
+08:20:55 [STEP 2] thought=Report recalled value. | action=final args={}
+08:20:55 [RUN 20261215-082055-1bca] status=final answer=Your project deadline is 2026-03-31.
+08:20:55 [SNAPSHOT] traces/run_20261215-082055-1bca.json
+{
+  "run_id": "20261215-082055-1bca",
+  "status": "final",
+  "answer": "Your project deadline is 2026-03-31.",
+  "steps": 2
+}

@@ -1,0 +1,11 @@
+- read_file(path): Read a UTF-8 text file inside the workspace.
+- list_files(path): List file names in a workspace directory.
+- word_count(text): Count whitespace-separated words in the given text.
+- calculator(expression): Evaluate an arithmetic expression safely (+ - * / ** % //).
+- remember(key, value): Store a durable fact in long-term memory.
+- recall(key): Read a durable fact from long-term memory.
+- write_file(path, content): Write a text file inside the workspace (requires user approval).
+- delete_file(path): Delete a file inside the workspace (requires user approval).
+
+........                                                                 [100%]
+8 passed, 13 deselected in 0.02s

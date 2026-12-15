@@ -92,7 +92,7 @@ def run(goal: str, llm: LLM | None = None, max_steps: int = MAX_STEPS,
         except ValueError as exc:
             log.warning("[BAD_JSON] step %d: %s", step, exc)
             trace.append({"step": step, "action": None, "observation": f"Invalid model output: {exc}", "raw": raw[:200]})
-            history += [{"role": "assistant", "content": raw}, {"role": "user", "content": f"Observation: {exc}"}]
+            history += [{"role": "assistant", "content": raw}, {"role": "user", "content": f"Format error (not a tool result): {exc}"}]
             continue
         entry = {"step": step, "thought": decision.get("thought", ""), "action": decision["action"],
                  "args": decision.get("args", {})}

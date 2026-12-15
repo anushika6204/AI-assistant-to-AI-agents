@@ -1,0 +1,2 @@
+[llm] using MOCK backend (offline test double, not a real model)
+I'm sorry, I can't know that. I don't have access to a file called notes.txt or any files, so I can't count its words. If you paste the text I can count it.

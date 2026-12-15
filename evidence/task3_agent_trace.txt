@@ -1,0 +1,21 @@
+[llm] using MOCK backend (offline test double, not a real model)
+08:20:55 [RUN 20261215-082055-7012] goal='Read notes.txt, sum every number in it, report the total.' backend=mock max_steps=8
+08:20:55 [STEP 1] thought=Read notes.txt to find the numbers. | action=read_file args={'path': 'notes.txt'}
+08:20:55 [STEP 1] observation=Project Atlas kickoff notes
+Budget approved: 1200 dollars
+Team size: 6 engineers
+Sprint length: 14 days
+Risk buffer: 15 percent
+Launch target: third quarter
+
+08:20:55 [STEP 2] thought=Sum the numbers ['1200', '6', '14', '15']. | action=calculator args={'expression': '(1200) + (6) + (14) + (15)'}
+08:20:55 [STEP 2] observation=1235
+08:20:55 [STEP 3] thought=Report total. | action=final args={}
+08:20:55 [RUN 20261215-082055-7012] status=final answer=The total of all numbers in notes.txt is 1235.
+08:20:55 [SNAPSHOT] traces/run_20261215-082055-7012.json
+{
+  "run_id": "20261215-082055-7012",
+  "status": "final",
+  "answer": "The total of all numbers in notes.txt is 1235.",
+  "steps": 3
+}

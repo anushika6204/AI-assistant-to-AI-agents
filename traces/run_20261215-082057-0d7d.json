@@ -1,0 +1,27 @@
+{
+  "run_id": "20261215-082057-0d7d",
+  "meta": {
+    "goal": "How many words are in notes.txt?",
+    "status": "model_error",
+    "answer": "Model call failed after retries: ConnectionError: simulated 503 from model API",
+    "backend": "flaky(mock)",
+    "max_steps": 8
+  },
+  "history": [
+    {
+      "role": "system",
+      "content": "You are an agent. Work step by step toward the user's goal.\nTools:\n- read_file(path): Read a UTF-8 text file inside the workspace.\n- list_files(path): List file names in a workspace directory.\n- word_count(text): Count whitespace-separated words in the given text.\n- calculator(expression): Evaluate an arithmetic expression safely (+ - * / ** % //).\n- remember(key, value): Store a durable fact in long-term memory.\n- recall(key): Read a durable fact from long-term memory.\n- write_file(path, content): Write a text file inside the workspace (requires user approval).\n- delete_file(path): Delete a file inside the workspace (requires user approval).\nRules:\n- Use a tool only when needed, with every required argument and the right types.\n- Use `recall` for facts saved in earlier sessions; use `remember` when asked to store a fact.\n- When the goal is done, or cannot be done, reply with action \"final\" and put the result in\n  \"answer\" (start the answer with FAILED: if you could not finish).\nReply with ONLY one JSON object:\n{\"thought\": \"...\", \"action\": \"tool_name|final\", \"args\": {}, \"answer\": \"only when action=final\"}"
+    },
+    {
+      "role": "user",
+      "content": "How many words are in notes.txt?"
+    }
+  ],
+  "trace": [
+    {
+      "step": 1,
+      "event": "model_error",
+      "message": "Model call failed after retries: ConnectionError: simulated 503 from model API"
+    }
+  ]
+}

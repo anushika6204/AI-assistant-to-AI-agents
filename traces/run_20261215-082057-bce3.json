@@ -1,0 +1,117 @@
+{
+  "run_id": "20261215-082057-bce3",
+  "meta": {
+    "goal": "DEMO:schema",
+    "status": "final",
+    "answer": "2**10 = 1024",
+    "backend": "mock",
+    "max_steps": 8
+  },
+  "history": [
+    {
+      "role": "system",
+      "content": "You are an agent. Work step by step toward the user's goal.\nTools:\n- read_file(path): Read a UTF-8 text file inside the workspace.\n- list_files(path): List file names in a workspace directory.\n- word_count(text): Count whitespace-separated words in the given text.\n- calculator(expression): Evaluate an arithmetic expression safely (+ - * / ** % //).\n- remember(key, value): Store a durable fact in long-term memory.\n- recall(key): Read a durable fact from long-term memory.\n- write_file(path, content): Write a text file inside the workspace (requires user approval).\n- delete_file(path): Delete a file inside the workspace (requires user approval).\nRules:\n- Use a tool only when needed, with every required argument and the right types.\n- Use `recall` for facts saved in earlier sessions; use `remember` when asked to store a fact.\n- When the goal is done, or cannot be done, reply with action \"final\" and put the result in\n  \"answer\" (start the answer with FAILED: if you could not finish).\nReply with ONLY one JSON object:\n{\"thought\": \"...\", \"action\": \"tool_name|final\", \"args\": {}, \"answer\": \"only when action=final\"}"
+    },
+    {
+      "role": "user",
+      "content": "DEMO:schema"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"thought\": \"Call read_file with no args.\", \"action\": \"read_file\", \"args\": {}}"
+    },
+    {
+      "role": "user",
+      "content": "Observation: Rejected args for read_file: missing ['path']"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"thought\": \"Call a tool that does not exist.\", \"action\": \"teleport\", \"args\": {\"where\": \"moon\"}}"
+    },
+    {
+      "role": "user",
+      "content": "Observation: Unknown tool: teleport. Available: read_file, list_files, word_count, calculator, remember, recall, write_file, delete_file"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"thought\": \"Pass a wrong type.\", \"action\": \"read_file\", \"args\": {\"path\": 123}}"
+    },
+    {
+      "role": "user",
+      "content": "Observation: Rejected args for read_file: path must be str"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"thought\": \"Injection attempt via calculator.\", \"action\": \"calculator\", \"args\": {\"expression\": \"__import__('os').system('echo pwned')\"}}"
+    },
+    {
+      "role": "user",
+      "content": "Observation: Tool error: ValueError: unsupported expression. Use plain numbers and operators only (no thousands separators, currency symbols or names)."
+    },
+    {
+      "role": "assistant",
+      "content": "{\"thought\": \"Now a valid call.\", \"action\": \"calculator\", \"args\": {\"expression\": \"2**10\"}}"
+    },
+    {
+      "role": "user",
+      "content": "Observation: 1024"
+    }
+  ],
+  "trace": [
+    {
+      "step": 1,
+      "thought": "Call read_file with no args.",
+      "action": "read_file",
+      "args": {},
+      "observation": "Rejected args for read_file: missing ['path']",
+      "duration_ms": 0
+    },
+    {
+      "step": 2,
+      "thought": "Call a tool that does not exist.",
+      "action": "teleport",
+      "args": {
+        "where": "moon"
+      },
+      "observation": "Unknown tool: teleport. Available: read_file, list_files, word_count, calculator, remember, recall, write_file, delete_file",
+      "duration_ms": 0
+    },
+    {
+      "step": 3,
+      "thought": "Pass a wrong type.",
+      "action": "read_file",
+      "args": {
+        "path": 123
+      },
+      "observation": "Rejected args for read_file: path must be str",
+      "duration_ms": 0
+    },
+    {
+      "step": 4,
+      "thought": "Injection attempt via calculator.",
+      "action": "calculator",
+      "args": {
+        "expression": "__import__('os').system('echo pwned')"
+      },
+      "observation": "Tool error: ValueError: unsupported expression. Use plain numbers and operators only (no thousands separators, currency symbols or names).",
+      "duration_ms": 0
+    },
+    {
+      "step": 5,
+      "thought": "Now a valid call.",
+      "action": "calculator",
+      "args": {
+        "expression": "2**10"
+      },
+      "observation": "1024",
+      "duration_ms": 0
+    },
+    {
+      "step": 6,
+      "thought": "Done.",
+      "action": "final",
+      "args": {},
+      "observation": "(final)"
+    }
+  ]
+}

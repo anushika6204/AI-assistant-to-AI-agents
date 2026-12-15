@@ -164,3 +164,17 @@ def test_planner_revises_after_failure():
     assert out["status"] == "done" and len(out["plan_versions"]) == 2
     assert out["executed"][0]["ok"] is False
     assert "notes.txt" in out["plan_versions"][1]["tasks"][0]
+
+
+def test_malformed_json_recovers_with_correct_answer():
+    class MalformedFirst:
+        name = "bad-first"
+        sent = False
+        def complete(self, messages, json_mode=True):
+            if not self.sent:
+                self.sent = True
+                return "Sure, reading now."
+            return mock.complete(messages, json_mode)
+    r = agent.run("How many words are in notes.txt?", llm=MalformedFirst(), retry_base=0)
+    assert r["status"] == "final" and "24 words" in r["answer"]
+    assert r["trace"][0]["action"] is None and r["steps"] == 3

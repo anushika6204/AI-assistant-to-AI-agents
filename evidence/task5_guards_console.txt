@@ -1,0 +1,124 @@
+
+===== 1_step_limit =====
+08:20:56 [RUN 20261215-082056-5e5a] goal='unsolvable: find the secret file' backend=mock max_steps=4
+08:20:56 [STEP 1] thought=Try another path. | action=read_file args={'path': 'missing_0.txt'}
+08:20:56 [TOOL_ERROR] read_file: FileNotFoundError: missing_0.txt
+08:20:56 [STEP 1] observation=Tool error: FileNotFoundError: missing_0.txt
+08:20:56 [STEP 2] thought=Try another path. | action=read_file args={'path': 'missing_1.txt'}
+08:20:56 [TOOL_ERROR] read_file: FileNotFoundError: missing_1.txt
+08:20:56 [STEP 2] observation=Tool error: FileNotFoundError: missing_1.txt
+08:20:56 [STEP 3] thought=Try another path. | action=read_file args={'path': 'missing_2.txt'}
+08:20:56 [TOOL_ERROR] read_file: FileNotFoundError: missing_2.txt
+08:20:56 [STEP 3] observation=Tool error: FileNotFoundError: missing_2.txt
+08:20:56 [STEP 4] thought=Try another path. | action=read_file args={'path': 'missing_3.txt'}
+08:20:56 [TOOL_ERROR] read_file: FileNotFoundError: missing_3.txt
+08:20:56 [STEP 4] observation=Tool error: FileNotFoundError: missing_3.txt
+08:20:56 [STEP_LIMIT] reached MAX_STEPS=4 without a final answer; halting
+08:20:56 [RUN 20261215-082056-5e5a] status=step_limit answer=Step limit reached without a final answer.
+08:20:56 [SNAPSHOT] traces/run_20261215-082056-5e5a.json
+
+===== 2_timeout =====
+08:20:56 [RUN 20261215-082056-1108] goal='DEMO:timeout' backend=mock max_steps=8
+08:20:56 [STEP 1] thought=Call the slow tool. | action=hang args={'seconds': 3}
+08:20:56 [TIMEOUT] tool hang exceeded 0.50s; abandoning call
+08:20:56 [STEP 1] observation=timeout after 0.5s
+08:20:56 [STEP 2] thought=Report outcome. | action=final args={}
+08:20:56 [RUN 20261215-082056-1108] status=final answer=hang tool returned: timeout after 0.5s
+08:20:56 [SNAPSHOT] traces/run_20261215-082056-1108.json
+08:20:56 [TIMEOUT] run returned after 0.50s although the tool sleeps 3s
+
+===== 3_retry_backoff =====
+08:20:56 [RUN 20261215-082056-1adc] goal='How many words are in notes.txt?' backend=flaky(mock) max_steps=8
+08:20:56 [RETRY] attempt 1/3 failed (ConnectionError: simulated 503 from model API); sleeping 0.20s
+08:20:56 [RETRY] attempt 2/3 failed (ConnectionError: simulated 503 from model API); sleeping 0.40s
+08:20:57 [STEP 1] thought=Read notes.txt first. | action=read_file args={'path': 'notes.txt'}
+08:20:57 [STEP 1] observation=Project Atlas kickoff notes
+Budget approved: 1200 dollars
+Team size: 6 engineers
+Sprint length: 14 days
+Risk buffer: 15 percent
+Launch target: third quarter
+
+08:20:57 [STEP 2] thought=Count words in the file text. | action=word_count args={'text': 'Project Atlas kickoff notes\nBudget approved: 1200 dollars\nTeam size: 6 engineers\nSprint length: 14 days\nRisk buffer: 15 percent\nLaunch target: third quarter\n'}
+08:20:57 [STEP 2] observation=24
+08:20:57 [STEP 3] thought=Report count. | action=final args={}
+08:20:57 [RUN 20261215-082056-1adc] status=final answer=notes.txt contains 24 words.
+08:20:57 [SNAPSHOT] traces/run_20261215-082056-1adc.json
+08:20:57 [RETRY] exhausting all retries next (fails=5):
+08:20:57 [RUN 20261215-082057-0d7d] goal='How many words are in notes.txt?' backend=flaky(mock) max_steps=8
+08:20:57 [RETRY] attempt 1/3 failed (ConnectionError: simulated 503 from model API); sleeping 0.10s
+08:20:57 [RETRY] attempt 2/3 failed (ConnectionError: simulated 503 from model API); sleeping 0.20s
+08:20:57 [RETRY] attempt 3/3 failed (ConnectionError: simulated 503 from model API); giving up
+08:20:57 [RUN 20261215-082057-0d7d] status=model_error answer=Model call failed after retries: ConnectionError: simulated 503 from model API
+08:20:57 [SNAPSHOT] traces/run_20261215-082057-0d7d.json
+
+===== 4_schema_check =====
+08:20:57 [RUN 20261215-082057-bce3] goal='DEMO:schema' backend=mock max_steps=8
+08:20:57 [STEP 1] thought=Call read_file with no args. | action=read_file args={}
+08:20:57 [SCHEMA] rejected read_file args={} -> missing ['path']
+08:20:57 [STEP 1] observation=Rejected args for read_file: missing ['path']
+08:20:57 [STEP 2] thought=Call a tool that does not exist. | action=teleport args={'where': 'moon'}
+08:20:57 [UNKNOWN_TOOL] model requested 'teleport'
+08:20:57 [STEP 2] observation=Unknown tool: teleport. Available: read_file, list_files, word_count, calculator, remember, recall, write_file, delete_file
+08:20:57 [STEP 3] thought=Pass a wrong type. | action=read_file args={'path': 123}
+08:20:57 [SCHEMA] rejected read_file args={'path': 123} -> path must be str
+08:20:57 [STEP 3] observation=Rejected args for read_file: path must be str
+08:20:57 [STEP 4] thought=Injection attempt via calculator. | action=calculator args={'expression': "__import__('os').system('echo pwned')"}
+08:20:57 [TOOL_ERROR] calculator: ValueError: unsupported expression. Use plain numbers and operators only (no thousands separators, currency symbols or names).
+08:20:57 [STEP 4] observation=Tool error: ValueError: unsupported expression. Use plain numbers and operators only (no thousands separators, currency symbols or names).
+08:20:57 [STEP 5] thought=Now a valid call. | action=calculator args={'expression': '2**10'}
+08:20:57 [STEP 5] observation=1024
+08:20:57 [STEP 6] thought=Done. | action=final args={}
+08:20:57 [RUN 20261215-082057-bce3] status=final answer=2**10 = 1024
+08:20:57 [SNAPSHOT] traces/run_20261215-082057-bce3.json
+
+===== 5_confirmation =====
+08:20:57 [RUN 20261215-082057-0559] goal='DEMO:confirm' backend=mock max_steps=8
+08:20:57 [STEP 1] thought=Write a greeting file. | action=write_file args={'path': 'hello_agent.txt', 'content': 'written by the agent'}
+08:20:57 [CONFIRM] approval required: Tool 'write_file' wants to run with {"path": "hello_agent.txt", "content": "written by the agent"}. Approve?
+08:20:57 [CONFIRM] user answer='no' -> DENIED
+08:20:57 [STEP 1] observation=denied: user did not approve write_file
+08:20:57 [STEP 2] thought=Report outcome. | action=final args={}
+08:20:57 [RUN 20261215-082057-0559] status=final answer=denied: user did not approve write_file
+08:20:57 [SNAPSHOT] traces/run_20261215-082057-0559.json
+08:20:57 [RUN 20261215-082057-522e] goal='DEMO:confirm' backend=mock max_steps=8
+08:20:57 [STEP 1] thought=Write a greeting file. | action=write_file args={'path': 'hello_agent.txt', 'content': 'written by the agent'}
+08:20:57 [CONFIRM] approval required: Tool 'write_file' wants to run with {"path": "hello_agent.txt", "content": "written by the agent"}. Approve?
+08:20:57 [CONFIRM] user answer='yes' -> APPROVED
+08:20:57 [STEP 1] observation=wrote 20 chars to hello_agent.txt
+08:20:57 [STEP 2] thought=Report outcome. | action=final args={}
+08:20:57 [RUN 20261215-082057-522e] status=final answer=wrote 20 chars to hello_agent.txt
+08:20:57 [SNAPSHOT] traces/run_20261215-082057-522e.json
+
+===== 6_secret_hygiene =====
+$ grep -rnE 'sk-[A-Za-z0-9_-]{16,}|api[_-]?key *= *["'\'']' --include=*.py --include=*.md --include=*.json --include=*.txt --include=*.sh .
+(no matches) -> no hard-coded keys found
+
+$ grep -n 'environ' llm.py   # the only place credentials are read
+1:"""LLM backends. Keys are read ONLY from environment variables.
+22:        self.model = model or os.environ.get("MODEL", "gpt-4o-mini")
+26:            api_key=os.environ["OPENAI_API_KEY"],
+27:            base_url=os.environ.get("OPENAI_BASE_URL") or None,
+41:    backend = os.environ.get("LLM_BACKEND") or (
+42:        "openai" if os.environ.get("OPENAI_API_KEY") else "mock"
+
+$ git ls-files | grep -E '^\.env$'   # real .env must never be tracked
+(none tracked)
+
+
+===== 7_bad_json_recovery =====
+08:20:57 [RUN 20261215-082057-de1b] goal='How many words are in notes.txt?' backend=malformed-first max_steps=8
+08:20:57 [BAD_JSON] step 1: Invalid JSON (Expecting value). Reply with one JSON object only.
+08:20:57 [STEP 2] thought=Read notes.txt first. | action=read_file args={'path': 'notes.txt'}
+08:20:57 [STEP 2] observation=Project Atlas kickoff notes
+Budget approved: 1200 dollars
+Team size: 6 engineers
+Sprint length: 14 days
+Risk buffer: 15 percent
+Launch target: third quarter
+
+08:20:57 [STEP 3] thought=Count words in the file text. | action=word_count args={'text': 'Project Atlas kickoff notes\nBudget approved: 1200 dollars\nTeam size: 6 engineers\nSprint length: 14 days\nRisk buffer: 15 percent\nLaunch target: third quarter\n'}
+08:20:57 [STEP 3] observation=24
+08:20:57 [STEP 4] thought=Report count. | action=final args={}
+08:20:57 [RUN 20261215-082057-de1b] status=final answer=notes.txt contains 24 words.
+08:20:57 [SNAPSHOT] traces/run_20261215-082057-de1b.json

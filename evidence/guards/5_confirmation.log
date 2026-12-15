@@ -1,0 +1,16 @@
+08:20:57 [RUN 20261215-082057-0559] goal='DEMO:confirm' backend=mock max_steps=8
+08:20:57 [STEP 1] thought=Write a greeting file. | action=write_file args={'path': 'hello_agent.txt', 'content': 'written by the agent'}
+08:20:57 [CONFIRM] approval required: Tool 'write_file' wants to run with {"path": "hello_agent.txt", "content": "written by the agent"}. Approve?
+08:20:57 [CONFIRM] user answer='no' -> DENIED
+08:20:57 [STEP 1] observation=denied: user did not approve write_file
+08:20:57 [STEP 2] thought=Report outcome. | action=final args={}
+08:20:57 [RUN 20261215-082057-0559] status=final answer=denied: user did not approve write_file
+08:20:57 [SNAPSHOT] traces/run_20261215-082057-0559.json
+08:20:57 [RUN 20261215-082057-522e] goal='DEMO:confirm' backend=mock max_steps=8
+08:20:57 [STEP 1] thought=Write a greeting file. | action=write_file args={'path': 'hello_agent.txt', 'content': 'written by the agent'}
+08:20:57 [CONFIRM] approval required: Tool 'write_file' wants to run with {"path": "hello_agent.txt", "content": "written by the agent"}. Approve?
+08:20:57 [CONFIRM] user answer='yes' -> APPROVED
+08:20:57 [STEP 1] observation=wrote 20 chars to hello_agent.txt
+08:20:57 [STEP 2] thought=Report outcome. | action=final args={}
+08:20:57 [RUN 20261215-082057-522e] status=final answer=wrote 20 chars to hello_agent.txt
+08:20:57 [SNAPSHOT] traces/run_20261215-082057-522e.json

@@ -1,0 +1,54 @@
+{
+  "planner_id": "20261215-082059-0c34",
+  "goal": "DEMO:plan word count then arithmetic",
+  "status": "done",
+  "plan_versions": [
+    {
+      "version": 0,
+      "tasks": [
+        "Read missing_notes.txt and report how many words are in it.",
+        "Compute 2 + 2 with the calculator and report the result."
+      ],
+      "reason": "initial decomposition"
+    },
+    {
+      "version": 1,
+      "tasks": [
+        "Read notes.txt and report how many words are in it.",
+        "Compute 2 + 2 with the calculator and report the result."
+      ],
+      "reason": "missing_notes.txt does not exist; fall back to notes.txt",
+      "triggered_by": "Read missing_notes.txt and report how many words are in it."
+    }
+  ],
+  "executed": [
+    {
+      "task": "Read missing_notes.txt and report how many words are in it.",
+      "ok": false,
+      "answer": "FAILED: Tool error: FileNotFoundError: missing_notes.txt",
+      "run_id": "20261215-082059-5348"
+    },
+    {
+      "task": "Read notes.txt and report how many words are in it.",
+      "ok": true,
+      "answer": "notes.txt contains 24 words.",
+      "run_id": "20261215-082059-65ed"
+    },
+    {
+      "task": "Compute 2 + 2 with the calculator and report the result.",
+      "ok": true,
+      "answer": "4",
+      "run_id": "20261215-082059-3326"
+    }
+  ],
+  "completed": [
+    {
+      "task": "Read notes.txt and report how many words are in it.",
+      "answer": "notes.txt contains 24 words."
+    },
+    {
+      "task": "Compute 2 + 2 with the calculator and report the result.",
+      "answer": "4"
+    }
+  ]
+}
