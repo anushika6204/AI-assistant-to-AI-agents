@@ -138,8 +138,3 @@ Limitations: threads cannot be killed, so a hung tool keeps running after its ti
 the offline evidence uses a scripted model, so real-model variability (malformed JSON, repeated calls, looping) still
 needs to be observed; and the step limit is a blunt instrument with no cost or loop-similarity detection. Next steps:
 tool-call loop detection, token budgets, and richer re-planning.
-
-## Deployment
-* **GitHub:** see `DEPLOY.md` (3 commands). CI (`.github/workflows/ci.yml`) runs the tests and the offline demo on every push.
-* **Container:** `docker build -t agent-topic1 . && docker run --rm -e OPENAI_API_KEY -e LLM_BACKEND=openai agent-topic1 python agent.py`
-* **Demo video:** follow `docs/DEMO_SCRIPT.md`.
