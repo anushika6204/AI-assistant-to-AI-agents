@@ -1,0 +1,4 @@
+Vendor: Grand Hotel
+Date: 2026-01-13
+Category: travel
+Total: 1,020.00

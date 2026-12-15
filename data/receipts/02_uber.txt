@@ -1,0 +1,4 @@
+Vendor: Uber
+Date: 2026-01-12
+Category: travel
+Total: 38.20

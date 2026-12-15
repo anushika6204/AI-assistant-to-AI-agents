@@ -1,0 +1,4 @@
+Vendor: JetBrains
+Date: 2026-01-21
+Category: software
+Total: 249.00

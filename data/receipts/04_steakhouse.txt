@@ -1,0 +1,4 @@
+Vendor: Prime Steakhouse
+Date: 2026-01-15
+Category: meals
+Total: 118.40

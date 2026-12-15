@@ -1,0 +1,4 @@
+Vendor: Blue Door Cafe
+Date: 2026-01-14
+Category: meals
+Total: 24.75

@@ -1,0 +1,4 @@
+Vendor: Delta Airlines
+Date: 2026-01-12
+Category: travel
+Total: 642.50
